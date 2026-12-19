@@ -1,16 +1,48 @@
-# React + Vite
+# RTube (React version)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The **same RTube app** the class built in plain HTML, CSS and JS (`../../ISTS_RTube`),
+rebuilt with **React 19 + React Router + Vite**.
 
-Currently, two official plugins are available:
+📘 **Teaching guide:** [docs/html-to-react-guide.md](docs/html-to-react-guide.md) explains every
+file, compares plain JS and React side by side, and includes a class plan, exercises and quiz questions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+📗 **Student notes:** [docs/student-notes.md](docs/student-notes.md) explains the app in simple, everyday language.
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run lint     # check the code with ESLint
+npm run build    # production build in dist/
+```
 
-## Expanding the ESLint configuration
+## Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Address | Component | Was (plain version) |
+|---|---|---|
+| `/` | `pages/HomePage.jsx` | `index.html` |
+| `/table-videos` | `pages/TablePage.jsx` | `table-videos.html` |
+| `/watch/:videoId` | `pages/WatchPage.jsx` | `watch.html` (only one video) |
+| `/channel` | `pages/ChannelPage.jsx` | `channel.html` |
+| `/upload` | `pages/UploadPage.jsx` | `upload.html` ("coming soon") |
+| `/studio` | `pages/StudioPage.jsx` | `analytics.html` (broken link) |
+| anything else | `pages/NotFoundPage.jsx` | browser 404 |
+
+## Where things live
+
+```
+src/
+  main.jsx               starts React, imports the CSS
+  App.jsx                routes + shared state (videos, subscribed)
+  config.js              SITE_NAME
+  data/videos.js         every video fact, written once
+  data/channel.js        channel facts
+  context/               dark mode (Context + useEffect + localStorage)
+  components/            Header, Sidebar, Footer, Layout, VideoCard, LikeButton,
+                         ShareButton, SubscribeButton, Comments, ScrollToHash
+  pages/                 one component per page
+  styles/style.css       the original stylesheet (one selector changed)
+  styles/react-additions.css  styles for the new forms
+public/images, public/videos  same assets as the plain version
+```

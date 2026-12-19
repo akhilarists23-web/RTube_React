@@ -1,0 +1,126 @@
+/* =========================================================
+   React version - small additions on top of the original style.css.
+   style.css was copied from the HTML project with only ONE change
+   (body.home -> .home, see section 16).
+   ========================================================= */
+
+/* NavLink marks the current page with class="active" */
+nav a.active {
+  border-bottom: 3px solid #0f9d8a;
+}
+
+/* Theme button is now a real <button> everywhere (was missing on 2 pages) */
+.subscribe-btn {
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  border-radius: 18px;
+}
+
+.actions .btn,
+.actions .subscribe-btn {
+  margin-right: 8px;
+}
+
+.channel-banner {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+}
+
+.poster-only {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Forms: personalise, comments, upload ---------- */
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #0f0f0f;
+}
+
+.inline-form,
+.comment-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0 12px 0;
+}
+
+.comment-form input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 520px;
+}
+
+.upload-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.upload-form label.radio {
+  flex-direction: row;
+  align-items: center;
+  font-weight: normal;
+  display: inline-flex;
+  margin-right: 16px;
+}
+
+.upload-form fieldset {
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.upload-form .btn {
+  align-self: flex-start;
+}
+
+.form-error {
+  color: #cc0000;
+  font-weight: bold;
+}
+
+.preview {
+  margin-top: 16px;
+  color: #606060;
+}
+
+/* ---------- Dark mode for the new pieces ---------- */
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background-color: #272727;
+  color: #f1f1f1;
+  border-color: #303030;
+}
+
+body.dark .upload-form fieldset {
+  border-color: #303030;
+}
+
+body.dark .preview {
+  color: #aaaaaa;
+}
